@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CaseReady – Attorney Intake & Case Readiness
 
-## Getting Started
+Structured client intake + automatic readiness scoring for solo attorneys.
 
-First, run the development server:
+**Live demo:** [https://casereadylegal.vercel.app](https://casereadylegal.vercel.app)
+
+## Problem
+
+Solo attorneys often receive incomplete client information and walk into consultations unprepared. CaseReady solves this by turning a simple secure link into a structured intake, readiness score, and professional report.
+
+## Features
+
+- Multi-step, case-type-specific intake forms (Personal Injury, Family Law, Immigration, Criminal Defense, Estate Planning)
+- Automatic readiness scoring that flags missing documents and incomplete fields
+- One-click professional PDF report generation
+- Secure, no-login intake links that work on any device
+- Embeddable JavaScript widget for lead capture
+- Append-only audit log enforced by database triggers
+
+## Tech Stack
+
+- **Frontend:** Next.js (App Router), TypeScript, Tailwind CSS
+- **Backend:** Next.js API routes
+- **Database & Auth:** Supabase (Postgres + Row Level Security)
+- **Storage:** Supabase Storage
+- **PDF Generation:** jsPDF
+- **Other:** Framer Motion (where used for interactions)
+
+## Architecture Highlights
+
+- Supabase schema designed with strict Row Level Security so each attorney can only access their own data
+- Readiness-scoring engine written in pure TypeScript — easy to extend with new case types and rules
+- File uploads handled securely through Supabase Storage
+- Clear separation between intake data, scoring logic, and report generation
+
+## Key Implementation Details
+
+- Multi-step form flow with validation and conditional fields based on case type
+- Real-time readiness score that updates as the user fills the form or uploads documents
+- PDF report that mirrors the submitted data and selected case-type template
+- Debugged and resolved Tailwind v4 compatibility issues (downgraded cleanly to v3) and database schema mismatches
+
+## Running Locally
 
 ```bash
+git clone https://github.com/GeneralTammy/attorney-intake-mvp.git
+cd attorney-intake-mvp
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
